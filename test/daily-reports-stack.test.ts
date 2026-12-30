@@ -11,9 +11,10 @@ const synth = () => {
 describe('DailyReportsStack', () => {
   const template = synth();
 
-  test('日報の Lambda は5分まで動ける', () => {
+  test('日報の Lambda は Node.js 24 で、5分まで動ける', () => {
     template.hasResourceProperties('AWS::Lambda::Function', {
       Handler: 'index.handler',
+      Runtime: 'nodejs24.x',
       Timeout: 300,
     });
   });

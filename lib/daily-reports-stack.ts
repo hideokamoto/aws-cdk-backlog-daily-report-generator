@@ -15,7 +15,8 @@ export class DailyReportsStack extends cdk.Stack {
     const backlogDailyReport = new NodejsFunction(this, 'BacklogDailyReport', {
       entry: 'lambda/backlog-daily-report.ts',
       handler: 'handler',
-      runtime: cdk.aws_lambda.Runtime.NODEJS_20_X,
+      // aws-cdk-lib 2.186.0 には NODEJS_24_X が無いので、識別子で指定する
+      runtime: new cdk.aws_lambda.Runtime('nodejs24.x', cdk.aws_lambda.RuntimeFamily.NODEJS, { supportsInlineCode: true }),
       timeout: cdk.Duration.minutes(5),
     });
 
