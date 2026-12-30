@@ -26,20 +26,21 @@ describe('DailyReportsStack', () => {
     });
   });
 
-  test('読めるパラメータは /backlog-api-key だけ', () => {
-    template.hasResourceProperties('AWS::IAM::Policy', {
-      PolicyDocument: {
-        Statement: Match.arrayWith([
-          Match.objectLike({
-            Action: 'ssm:GetParameter',
-            Resource: {
-              'Fn::Join': ['', [
-                'arn:aws:ssm:', { Ref: 'AWS::Region' }, ':', { Ref: 'AWS::AccountId' }, ':parameter/backlog-api-key',
-              ]],
-            },
-          }),
-        ]),
+  test('SSM の権限は /backlog-api-key の読み取りだけ', () => {
+    const statements = Object.values(template.findResources('AWS::IAM::Policy'))
+      .flatMap((policy) => policy.Properties.PolicyDocument.Statement);
+    // bedrock: 以外の権限をすべて比べる。ssm:* や * を足しても、Deny に変えても失敗する
+    const others = statements.filter((statement) =>
+      ![statement.Action].flat().every((action: string) => action.startsWith('bedrock:')));
+
+    expect(others).toEqual([{
+      Effect: 'Allow',
+      Action: 'ssm:GetParameter',
+      Resource: {
+        'Fn::Join': ['', [
+          'arn:aws:ssm:', { Ref: 'AWS::Region' }, ':', { Ref: 'AWS::AccountId' }, ':parameter/backlog-api-key',
+        ]],
       },
-    });
+    }]);
   });
 });
