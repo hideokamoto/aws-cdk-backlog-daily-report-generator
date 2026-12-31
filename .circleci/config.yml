@@ -7,7 +7,7 @@ jobs:
   validate:
     docker:
       # cimg/node:24.22.3 の multi-arch index digest。タグは同じ名前のまま作り直されるので固定する
-      - image: cimg/node:24.22.3@sha256:fd58086d53f0713edf07da6e57b383fd386f6199ea82ad546fd4debbf3604b3d
+      - image: cimg/node:24.24.0@sha256:e7374b23330ae94886184728a14a43c56cd1759754e0cc20db88b3fa04db07db
     resource_class: medium
     steps:
       - checkout
