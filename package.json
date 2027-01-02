@@ -15,14 +15,14 @@
   "devDependencies": {
     "@types/aws-lambda": "^8.10.149",
     "@types/isomorphic-fetch": "^0.0.39",
-    "@types/jest": "^29.5.14",
-    "@types/node": "22.20.8",
-    "aws-cdk": "2.1152.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "26.6.12",
+    "aws-cdk": "2.1153.0",
     "esbuild": "^0.28.2",
-    "jest": "^29.7.0",
+    "jest": "^30.0.0",
     "ts-jest": "^29.2.5",
     "ts-node": "^10.9.2",
-    "typescript": "~5.6.3"
+    "typescript": "~5.9.0"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.799.0",
