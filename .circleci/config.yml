@@ -26,7 +26,9 @@ jobs:
           command: npm run typecheck
       - run:
           name: Test
-          command: npm test
+          # 指定しないと、2 vCPU のこのコンテナでも Jest はワーカーを2つ起動する。
+          # ts-jest がワーカーごとに aws-cdk-lib の型を読み込み、合計が上限の 4GB に達して強制終了される
+          command: npm test -- --maxWorkers=1
       - run:
           name: CDK synth
           command: npm run synth
